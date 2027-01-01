@@ -1,0 +1,21 @@
+# Logs written by the app at runtime
+logs/
+*.log
+
+# Local / IDE files
+.vs/
+.idea/
+*.user
+*.suo
+bin/
+obj/
+settings.ini
+
+# Self-test reports
+selftest*.txt
+report.txt
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

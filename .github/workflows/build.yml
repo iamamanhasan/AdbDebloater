@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build AdbDebloater.exe
+        shell: powershell
+        run: .\build.ps1
+
+      - name: Self-test (catalog + validation checks)
+        shell: powershell
+        run: |
+          .\AdbDebloater.exe --selftest selftest.txt
+          Get-Content selftest.txt
+          if (-not (Select-String -Path selftest.txt -Pattern 'RESULT: 36 passed, 0 failed')) {
+            throw 'Self-test failed'
+          }
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AdbDebloater
+          path: AdbDebloater.exe
